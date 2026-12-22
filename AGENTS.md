@@ -74,7 +74,7 @@
 
 ## 5. 남은 TODO (추후 사용자 확인 후 반영)
 
-- [ ] `src/data.ts` → `experiences[0].period`: `"약 1년 10개월"`을 실제 입사~퇴사 연월(예: `"2023.03 — 2024.12"`)로 교체
+- [x] `src/data.ts` → `experiences[0].period`: `"2024.10 — 2026.09"` 반영 완료
 - [ ] `src/data.ts` → 각 프로젝트의 `link`에 노션/PDF/블로그 정리본 URL 입력
 - [ ] `src/data.ts` → `profile`의 `linkedin`, `blog`, `resumeUrl` (필요 시) 입력
 - [ ] `src/data.ts` → `stats`에 실무 유지보수 사이트 건수 확정 시 반영

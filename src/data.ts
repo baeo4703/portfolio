@@ -93,7 +93,7 @@ export const projects: Project[] = [
 
 export const experiences = [
   {
-    period: "약 1년 10개월", // TODO: "2023.03 — 2024.12" 형식으로 입사~퇴사 연월 입력
+    period: "2024.10 — 2026.09",
     company: "유니드(Unid)",
     companyNote: "진주 웹 에이전시",
     role: "웹 퍼블리셔",
