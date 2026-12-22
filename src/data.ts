@@ -68,17 +68,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "AI 보조 퍼블리싱 vs 수작업 리팩토링",
-    subtitle: "비교 실험 리포트",
-    description:
-      "동일 시안을 AI 초안과 리팩토링본으로 비교하며 시맨틱 태그 · 접근성 · 반응형 깨짐 수정 과정을 정리한 실험 리포트입니다.",
-    tags: ["HTML5", "CSS3", "Playwright", "Chrome DevTools"],
-    status: "계획 중",
-    gradient: "from-violet-500 to-fuchsia-500",
-    emoji: "🤖",
-    link: "",
-  },
-  {
     title: "크로스브라우징 & 반응형 트러블슈팅",
     subtitle: "문제 해결 노트",
     description:
@@ -87,6 +76,17 @@ export const projects: Project[] = [
     status: "실무 경력",
     gradient: "from-sky-500 to-indigo-600",
     emoji: "📱",
+    link: "",
+  },
+  {
+    title: "AI 보조 퍼블리싱 vs 수작업 리팩토링",
+    subtitle: "비교 실험 리포트",
+    description:
+      "동일 시안을 AI 초안과 리팩토링본으로 비교하며 시맨틱 태그 · 접근성 · 반응형 깨짐 수정 과정을 정리한 실험 리포트입니다.",
+    tags: ["HTML5", "CSS3", "Playwright", "Chrome DevTools"],
+    status: "계획 중",
+    gradient: "from-violet-500 to-fuchsia-500",
+    emoji: "🤖",
     link: "",
   },
 ];
