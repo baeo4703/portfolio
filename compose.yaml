@@ -1,0 +1,26 @@
+services:
+  # 프로덕션: docker compose up -d --build  →  http://localhost:8080
+  web:
+    build:
+      context: .
+      target: prod
+    image: dev-portfolio:latest
+    container_name: portfolio
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # 개발(HMR): docker compose --profile dev up dev  →  http://localhost:5173
+  dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      target: dev
+    container_name: portfolio-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./src:/app/src
+      - ./index.html:/app/index.html
+    environment:
+      - CHOKIDAR_USEPOLLING=true # Windows 볼륨에서 파일 변경 감지
