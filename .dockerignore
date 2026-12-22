@@ -7,3 +7,7 @@ Dockerfile
 compose.yaml
 .dockerignore
 README.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.github

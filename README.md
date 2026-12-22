@@ -1,6 +1,9 @@
-# 💻 Developer Portfolio
+# 💻 권호주 — Web Publisher Portfolio
 
-모던 웹 기술로 만든 웹 개발자 포트폴리오 템플릿입니다.
+> 🤖 **AI 에이전트 필독**: 프로젝트의 현재 상태, 진행 이력, 결정 사항 및 작업 규칙은 [`AGENTS.md`](./AGENTS.md)에 정리되어 있습니다. 작업 전 반드시 먼저 확인하세요.
+
+- **라이브 사이트**: https://baeo4703.github.io/portfolio/
+- **Docker 이미지**: `ghcr.io/baeo4703/portfolio:latest`
 
 ## Tech Stack
 - **React 19** + **TypeScript**
