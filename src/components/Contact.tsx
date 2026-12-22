@@ -16,7 +16,12 @@ export function Experience() {
               <h3 className="mt-1 text-xl font-bold text-zinc-900 dark:text-white">
                 {e.role} <span className="text-brand-500">@ {e.company}</span>
               </h3>
-              <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">{e.description}</p>
+              {e.companyNote && <p className="text-sm text-zinc-500">{e.companyNote}</p>}
+              <ul className="mt-3 max-w-2xl list-disc space-y-1 pl-5 text-zinc-600 marker:text-brand-500 dark:text-zinc-400">
+                {e.description.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
             </li>
           </Reveal>
         ))}
@@ -68,9 +73,16 @@ export function Contact() {
             <a href={profile.github} target="_blank" rel="noreferrer" className="glass inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-medium transition hover:-translate-y-0.5">
               <GithubIcon className="size-4" /> GitHub
             </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="glass inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-medium transition hover:-translate-y-0.5">
-              <LinkedinIcon className="size-4" /> LinkedIn
-            </a>
+            {profile.linkedin && (
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="glass inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-medium transition hover:-translate-y-0.5">
+                <LinkedinIcon className="size-4" /> LinkedIn
+              </a>
+            )}
+            {profile.blog && (
+              <a href={profile.blog} target="_blank" rel="noreferrer" className="glass inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-medium transition hover:-translate-y-0.5">
+                ✍️ Blog
+              </a>
+            )}
           </div>
         </Reveal>
 
@@ -95,7 +107,7 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="border-t border-zinc-200 py-8 text-center text-sm text-zinc-500 dark:border-white/10">
-      © {new Date().getFullYear()} {profile.name}. Built with React, TypeScript & Tailwind CSS.
+      © {new Date().getFullYear()} {profile.name}. {profile.role}. Built with React, TypeScript & Tailwind CSS.
     </footer>
   );
 }

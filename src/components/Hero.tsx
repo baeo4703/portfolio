@@ -48,24 +48,28 @@ export function Hero() {
             >
               프로젝트 보기 <ArrowRight size={18} className="transition group-hover:translate-x-1" />
             </a>
-            <a href={profile.resumeUrl} className="glass inline-flex items-center gap-2 rounded-xl px-6 py-3 font-semibold transition hover:-translate-y-0.5">
-              <Download size={18} /> 이력서
-            </a>
+            {profile.resumeUrl && (
+              <a href={profile.resumeUrl} className="glass inline-flex items-center gap-2 rounded-xl px-6 py-3 font-semibold transition hover:-translate-y-0.5">
+                <Download size={18} /> 이력서
+              </a>
+            )}
             <div className="ml-1 flex gap-1">
               <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="grid size-11 place-items-center rounded-xl transition hover:bg-zinc-100 dark:hover:bg-white/10">
                 <GithubIcon className="size-5" />
               </a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid size-11 place-items-center rounded-xl transition hover:bg-zinc-100 dark:hover:bg-white/10">
-                <LinkedinIcon className="size-5" />
-              </a>
+              {profile.linkedin && (
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid size-11 place-items-center rounded-xl transition hover:bg-zinc-100 dark:hover:bg-white/10">
+                  <LinkedinIcon className="size-5" />
+                </a>
+              )}
             </div>
           </motion.div>
 
-          <motion.dl custom={4} variants={fadeUp} className="mt-16 grid max-w-md grid-cols-3 gap-6">
+          <motion.dl custom={4} variants={fadeUp} className="mt-16 grid max-w-xl grid-cols-3 gap-6">
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="text-sm text-zinc-500">{s.label}</dt>
-                <dd className="text-3xl font-bold text-zinc-900 dark:text-white">{s.value}</dd>
+                <dd className="text-xl font-bold whitespace-nowrap text-zinc-900 sm:text-3xl dark:text-white">{s.value}</dd>
               </div>
             ))}
           </motion.dl>

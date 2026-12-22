@@ -1,107 +1,119 @@
 // ✏️ 이 파일만 수정하면 포트폴리오 내용이 전부 바뀝니다.
+// 빈 문자열("")인 링크는 화면에서 자동으로 숨겨집니다.
 
 export const profile = {
-  name: "홍길동",
-  role: "Frontend Developer",
-  tagline: "사용자 경험을 코드로 설계하는 웹 개발자",
-  intro:
-    "React와 TypeScript를 중심으로 빠르고 접근성 높은 웹 서비스를 만듭니다. 성능 최적화와 디자인 시스템 구축에 관심이 많으며, 사용자의 작은 불편까지 해결하는 것을 좋아합니다.",
-  email: "hello@example.com",
-  location: "Seoul, Korea",
-  github: "https://github.com/your-id",
-  linkedin: "https://linkedin.com/in/your-id",
-  blog: "https://velog.io/@your-id",
-  resumeUrl: "#",
+  name: "권호주",
+  role: "Web Publisher",
+  roleKo: "웹 퍼블리셔",
+  tagline: "웹 표준과 유지보수에 강한, 실전형 웹 퍼블리셔",
+  intro: [
+    "진주 소재 웹 에이전시에서 약 1년 10개월간 다양한 웹사이트의 유지보수, 반응형 퍼블리싱, 크로스브라우징 이슈 해결을 담당했습니다.",
+    "그누보드5와 영카트5 기반의 테마·스킨 커스터마이징부터 기존 코드의 레이아웃 오류 수정까지 실무 운영 전반에 익숙합니다.",
+    "최근에는 AI 보조 워크플로우와 웹 표준·성능 최적화(Lighthouse)를 결합해 더 가볍고 오래가는 웹 UI를 만드는 데 집중하고 있습니다.",
+  ],
+  email: "ghwn5908@gmail.com",
+  location: "경상남도 진주시",
+  github: "https://github.com/baeo4703",
+  linkedin: "",
+  blog: "",
+  resumeUrl: "",
 };
 
 export const stats = [
-  { value: "4+", label: "년 경력" },
-  { value: "30+", label: "완료 프로젝트" },
-  { value: "98", label: "평균 Lighthouse" },
+  { value: "1년 10개월", label: "실무 경력" },
+  { value: "G5 · YC5", label: "커스터마이징" },
+  { value: "4", label: "포트폴리오 프로젝트" },
 ];
 
 export const skills = [
   {
-    category: "Frontend",
-    items: ["React 19", "Next.js 15", "TypeScript", "Tailwind CSS", "Motion", "Zustand", "TanStack Query"],
+    category: "Markup & Style",
+    items: ["HTML5", "CSS3", "반응형 웹 퍼블리싱", "크로스브라우징 디버깅", "웹 접근성"],
   },
   {
-    category: "Backend",
-    items: ["Node.js", "Hono", "tRPC", "Prisma", "PostgreSQL", "Supabase"],
+    category: "Script & Server",
+    items: ["JavaScript", "jQuery", "PHP"],
   },
   {
-    category: "DevOps & Tools",
-    items: ["Vercel", "Docker", "GitHub Actions", "Vite", "Vitest", "Playwright", "Figma"],
+    category: "CMS & Tools",
+    items: ["그누보드5", "영카트5", "Lighthouse", "Chrome DevTools", "GitHub Pages", "AI 보조 워크플로우"],
   },
 ];
 
 export type Project = {
   title: string;
+  subtitle?: string;
   description: string;
   tags: string[];
+  status: string;
   gradient: string;
   emoji: string;
   demo?: string;
   repo?: string;
+  link?: string; // 노션/PDF/블로그 등
   featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
-    title: "AI 여행 플래너",
+    title: "윤슬로스터스 리뉴얼",
+    subtitle: "진주 남강변 로컬 스페셜티 카페",
     description:
-      "LLM 기반으로 여행 일정을 자동 생성하고 지도 위에 시각화하는 서비스. 스트리밍 응답과 낙관적 UI로 체감 속도를 60% 개선했습니다.",
-    tags: ["Next.js", "AI SDK", "Supabase", "Mapbox"],
-    gradient: "from-indigo-500 via-purple-500 to-pink-500",
-    emoji: "✈️",
-    demo: "#",
-    repo: "#",
+      "프레임워크 없이 시맨틱 HTML5 · CSS 디자인 토큰 · Vanilla JS만으로 반응형 원페이지와 접근성 탭, 다크모드, 모션 제어(prefers-reduced-motion)를 구현한 경량 리뉴얼 프로젝트입니다.",
+    tags: ["HTML5", "CSS3 Grid/Flex/Tokens", "Vanilla JS", "GitHub Pages"],
+    status: "진행 중",
+    gradient: "from-amber-500 via-orange-500 to-sky-600",
+    emoji: "☕",
+    demo: "",
+    repo: "",
     featured: true,
   },
   {
-    title: "실시간 협업 칸반",
-    description: "WebSocket과 CRDT로 구현한 실시간 동시 편집 칸반 보드. 오프라인에서도 동작합니다.",
-    tags: ["React", "Yjs", "Hono", "Cloudflare"],
-    gradient: "from-emerald-400 to-cyan-500",
-    emoji: "📋",
-    demo: "#",
-    repo: "#",
+    title: "AI 보조 퍼블리싱 vs 수작업 리팩토링",
+    subtitle: "비교 실험 리포트",
+    description:
+      "동일 시안을 AI 초안과 리팩토링본으로 비교하며 시맨틱 태그 · 접근성 · 반응형 깨짐 수정 과정을 정리한 실험 리포트입니다.",
+    tags: ["HTML5", "CSS3", "Playwright", "Chrome DevTools"],
+    status: "계획 중",
+    gradient: "from-violet-500 to-fuchsia-500",
+    emoji: "🤖",
+    link: "",
   },
   {
-    title: "디자인 시스템",
-    description: "사내 40+ 컴포넌트 라이브러리. Storybook 문서화와 접근성(WCAG 2.2 AA) 준수.",
-    tags: ["TypeScript", "Radix UI", "Storybook"],
-    gradient: "from-orange-400 to-rose-500",
-    emoji: "🎨",
-    repo: "#",
+    title: "그누보드5 / 영카트5 커스터마이징",
+    subtitle: "실무 유지보수 사례",
+    description:
+      "에이전시 재직 중 진행한 게시판 · 쇼핑몰 테마/스킨 수정 및 운영 유지보수 사례입니다. 비공개 소스는 Before/After 화면과 구조 요약으로 구성했습니다.",
+    tags: ["그누보드5", "영카트5", "PHP", "HTML5", "CSS3", "jQuery"],
+    status: "실무 경력",
+    gradient: "from-emerald-500 to-teal-600",
+    emoji: "🛠️",
+    link: "",
   },
   {
-    title: "커머스 대시보드",
-    description: "대용량 주문 데이터를 가상 스크롤과 차트로 시각화하는 관리자 대시보드.",
-    tags: ["React", "TanStack", "Recharts"],
-    gradient: "from-sky-400 to-blue-600",
-    emoji: "📊",
-    demo: "#",
+    title: "크로스브라우징 & 반응형 트러블슈팅",
+    subtitle: "문제 해결 노트",
+    description:
+      "모바일 · 태블릿 레이아웃 깨짐과 브라우저별 스타일 차이를 원인 분석부터 수정까지 정리한 문제 해결 기록입니다.",
+    tags: ["HTML5", "CSS3", "JavaScript", "jQuery"],
+    status: "실무 경력",
+    gradient: "from-sky-500 to-indigo-600",
+    emoji: "📱",
+    link: "",
   },
 ];
 
 export const experiences = [
   {
-    period: "2024 — 현재",
-    company: "테크 스타트업 A",
-    role: "Frontend Engineer",
-    description: "Next.js App Router 마이그레이션 주도, Core Web Vitals 전 지표 Good 달성.",
-  },
-  {
-    period: "2022 — 2024",
-    company: "IT 서비스 기업 B",
-    role: "Web Developer",
-    description: "React 기반 B2B SaaS 개발, 디자인 시스템 구축 및 번들 사이즈 45% 감소.",
-  },
-  {
-    period: "2021 — 2022",
-    company: "웹 에이전시 C",
-    role: "Junior Developer",
-    description: "다양한 기업 웹사이트 퍼블리싱 및 반응형 인터랙션 구현.",
+    period: "약 1년 10개월", // TODO: "2023.03 — 2024.12" 형식으로 입사~퇴사 연월 입력
+    company: "유니드(Unid)",
+    companyNote: "진주 웹 에이전시",
+    role: "웹 퍼블리셔",
+    description: [
+      "웹사이트 유지보수 및 레이아웃 오류 수정",
+      "크로스브라우징 이슈 분석 · 해결",
+      "반응형 웹 퍼블리싱",
+      "그누보드5 / 영카트5 테마 · 스킨 커스터마이징",
+    ],
   },
 ];

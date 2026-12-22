@@ -1,12 +1,12 @@
-import { Code2, Gauge, Accessibility, Users } from "lucide-react";
+import { Code2, Gauge, MonitorSmartphone, Wrench } from "lucide-react";
 import { profile, skills } from "../data";
 import { Reveal, Section } from "./Reveal";
 
 const values = [
-  { icon: Code2, title: "클린 코드", desc: "읽기 쉽고 유지보수 가능한 코드를 지향합니다." },
-  { icon: Gauge, title: "성능 최적화", desc: "Core Web Vitals를 지표로 체감 속도를 개선합니다." },
-  { icon: Accessibility, title: "웹 접근성", desc: "모두가 사용할 수 있는 인터페이스를 만듭니다." },
-  { icon: Users, title: "협업", desc: "디자이너·백엔드와 긴밀히 소통하며 함께 성장합니다." },
+  { icon: Code2, title: "웹 표준 · 시맨틱", desc: "의미에 맞는 마크업으로 접근성과 검색 친화성을 챙깁니다." },
+  { icon: MonitorSmartphone, title: "반응형 · 크로스브라우징", desc: "어떤 기기와 브라우저에서도 깨지지 않는 화면을 만듭니다." },
+  { icon: Wrench, title: "유지보수", desc: "기존 코드를 빠르게 파악하고 안전하게 고칩니다." },
+  { icon: Gauge, title: "성능 최적화", desc: "Lighthouse 지표로 더 가볍고 빠른 UI를 만듭니다." },
 ];
 
 export function About() {
@@ -16,12 +16,16 @@ export function About() {
         <Reveal className="md:col-span-2">
           <div className="relative mx-auto aspect-square max-w-xs">
             <div className="absolute inset-0 rotate-6 rounded-3xl bg-gradient-to-br from-brand-500 to-fuchsia-500 opacity-80" />
-            <div className="glass relative grid size-full place-items-center rounded-3xl text-8xl">👨‍💻</div>
+            <div className="glass relative grid size-full place-items-center rounded-3xl text-8xl">🧑‍💻</div>
           </div>
         </Reveal>
         <div className="md:col-span-3">
           <Reveal>
-            <p className="text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">{profile.intro}</p>
+            <div className="space-y-4 text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {profile.intro.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
           </Reveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {values.map((v, i) => (
