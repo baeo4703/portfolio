@@ -22,7 +22,7 @@ export const profile = {
 export const stats = [
   { value: "1년 10개월", label: "실무 경력" },
   { value: "G5 · YC5", label: "커스터마이징" },
-  { value: "4", label: "포트폴리오 프로젝트" },
+  { value: "3", label: "포트폴리오 프로젝트" },
 ];
 
 export const skills = [
@@ -56,16 +56,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "윤슬로스터스 리뉴얼",
-    subtitle: "진주 남강변 로컬 스페셜티 카페",
+    title: "그누보드5 / 영카트5 커스터마이징",
+    subtitle: "실무 유지보수 사례",
     description:
-      "프레임워크 없이 시맨틱 HTML5 · CSS 디자인 토큰 · Vanilla JS만으로 반응형 원페이지와 접근성 탭, 다크모드, 모션 제어(prefers-reduced-motion)를 구현한 경량 리뉴얼 프로젝트입니다.",
-    tags: ["HTML5", "CSS3 Grid/Flex/Tokens", "Vanilla JS", "GitHub Pages"],
-    status: "진행 중",
-    gradient: "from-amber-500 via-orange-500 to-sky-600",
-    emoji: "☕",
-    demo: "",
-    repo: "",
+      "에이전시 재직 중 진행한 게시판 · 쇼핑몰 테마/스킨 수정 및 운영 유지보수 사례입니다. 비공개 소스는 Before/After 화면과 구조 요약으로 구성했습니다.",
+    tags: ["그누보드5", "영카트5", "PHP", "HTML5", "CSS3", "jQuery"],
+    status: "실무 경력",
+    gradient: "from-emerald-500 to-teal-600",
+    emoji: "🛠️",
+    link: "",
     featured: true,
   },
   {
@@ -77,17 +76,6 @@ export const projects: Project[] = [
     status: "계획 중",
     gradient: "from-violet-500 to-fuchsia-500",
     emoji: "🤖",
-    link: "",
-  },
-  {
-    title: "그누보드5 / 영카트5 커스터마이징",
-    subtitle: "실무 유지보수 사례",
-    description:
-      "에이전시 재직 중 진행한 게시판 · 쇼핑몰 테마/스킨 수정 및 운영 유지보수 사례입니다. 비공개 소스는 Before/After 화면과 구조 요약으로 구성했습니다.",
-    tags: ["그누보드5", "영카트5", "PHP", "HTML5", "CSS3", "jQuery"],
-    status: "실무 경력",
-    gradient: "from-emerald-500 to-teal-600",
-    emoji: "🛠️",
     link: "",
   },
   {
