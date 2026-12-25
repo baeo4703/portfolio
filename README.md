@@ -1,59 +1,62 @@
-# 💻 권호주 — Web Publisher Portfolio
+# 권호주 — Web Publisher Portfolio
 
-> 🤖 **AI 에이전트 필독**: 프로젝트의 현재 상태, 진행 이력, 결정 사항 및 작업 규칙은 [`AGENTS.md`](./AGENTS.md)에 정리되어 있습니다. 작업 전 반드시 먼저 확인하세요.
+웹 표준과 유지보수에 강한 웹 퍼블리셔 **권호주**의 개인 포트폴리오 웹사이트입니다.
 
-- **라이브 사이트**: https://baeo4703.github.io/portfolio/
-- **Docker 이미지**: `ghcr.io/baeo4703/portfolio:latest`
+- **Live**: https://baeo4703.github.io/portfolio/
 
-## Tech Stack
-- **React 19** + **TypeScript**
-- **Vite 7** — 초고속 개발 서버/빌드
-- **Tailwind CSS v4** — CSS-first 설정 (`@theme`, OKLCH 컬러)
-- **Motion** (구 Framer Motion) — 스크롤/진입 애니메이션
-- **Lucide** 아이콘, **Pretendard** 폰트
+---
 
-## 기능
-- 다크/라이트 모드 (시스템 설정 연동 + 저장)
-- 스크롤 진행 바, 글래스모피즘 네비게이션, 모바일 메뉴
-- 스크롤 리빌 애니메이션, 마우스 스포트라이트 프로젝트 카드
-- 경력 타임라인, 이메일 복사, 문의 폼(mailto)
-- 반응형 / 시맨틱 마크업 / 접근성 고려
+## 주요 특징
+- **시맨틱 마크업 & 웹 접근성**: 랜드마크 구조, 키보드 포커스(`:focus-visible`), 명도 대비 준수
+- **반응형 UI**: 모바일·태블릿·데스크톱 전 구간 대응 레이아웃
+- **테마 및 인터랙션**: 시스템 설정 연동 다크/라이트 모드, 스크롤 진행 바, 리빌 애니메이션, 마우스 스포트라이트 카드
+- **인터랙티브 비교 데모**: [AI 보조 퍼블리싱 vs 수작업 리팩토링](https://baeo4703.github.io/portfolio/demos/ai-vs-manual/index.html) 라이브 뷰어 포함
+- **유지보수 중심 아키텍처**: 콘텐츠 데이터(`src/data.ts`)와 UI 컴포넌트 분리
 
-## 시작하기
+---
+
+## 기술 스택
+- **Core**: React 19, TypeScript 5.7, Vite 7
+- **Styling**: Tailwind CSS v4 (`@theme`, OKLCH 컬러 토큰), Pretendard 폰트
+- **Motion & Icons**: Motion 12, Lucide React
+- **Infra & CI/CD**: GitHub Actions (GitHub Pages 자동 배포), Docker (Multi-stage + Nginx)
+
+---
+
+## 디렉토리 구조
+```text
+├── public/
+│   └── demos/ai-vs-manual/   # 비교 실험 리포트 & Before/After 데모
+├── src/
+│   ├── components/           # 섹션별 UI 컴포넌트 (Navbar, Hero, About, Projects, Contact 등)
+│   ├── data.ts               # 프로필·스킬·프로젝트·경력 데이터
+│   └── index.css             # Tailwind v4 테마 토큰 및 커스텀 유틸리티
+├── Dockerfile                # Node 빌드 → Nginx 정적 서빙 멀티 스테이지
+├── nginx.conf                # gzip 압축, 캐시 정책, 보안 헤더, SPA 라우팅
+└── compose.yaml              # 로컬 운영/개발 컨테이너 구성
+```
+
+---
+
+## 로컬 실행
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # dist/ 생성
+npm run dev      # 개발 서버 (http://localhost:5173)
+npm run build    # 프로덕션 빌드 (dist/)
 ```
 
-## 🐳 Docker로 실행
+### Docker 실행
 ```bash
-# 프로덕션 (Nginx) → http://localhost:8080
+# 프로덕션 빌드 및 실행 (http://localhost:8080)
 docker compose up -d --build
-docker compose down
 
-# 개발 모드 (HMR, src 폴더 실시간 반영) → http://localhost:5173
+# 개발 모드 HMR (http://localhost:5173)
 docker compose --profile dev up --build dev
 ```
-- `Dockerfile`: 멀티 스테이지 (deps → dev / build → prod)
-- 최종 이미지는 `nginx:alpine` + 빌드 결과물만 포함 (약 50MB)
-- `nginx.conf`: gzip, 정적 자산 장기 캐시, 보안 헤더, SPA 라우팅
 
-## 내용 수정
-`src/data.ts` 파일 하나만 수정하면 이름, 소개, 스킬, 프로젝트, 경력이 모두 반영됩니다.
+---
 
-## 🚀 자동 배포 (GitHub Actions)
-| 워크플로 | 트리거 | 결과 |
-|---|---|---|
-| `deploy-pages.yml` | `main` push | GitHub Pages 배포 → `https://<id>.github.io/<repo>/` |
-| `docker.yml` | `main`/`v*` 태그 push, PR | `ghcr.io/<id>/<repo>` 이미지 (PR은 빌드 검증만) |
-
-최초 1회 설정: GitHub 저장소 → **Settings → Pages → Source: GitHub Actions**
-
-```bash
-# 버전 태그로 이미지 릴리스
-git tag v1.0.0 && git push origin v1.0.0
-
-# 어디서든 실행
-docker run -d -p 8080:80 ghcr.io/<id>/<repo>:latest
-```
+## 배포
+`main` 브랜치에 push 시 GitHub Actions를 통해 자동 빌드 및 배포됩니다.
+- **GitHub Pages** (`.github/workflows/deploy-pages.yml`): 정적 사이트 자동 배포
+- **GHCR** (`.github/workflows/docker.yml`): `ghcr.io/baeo4703/portfolio` 컨테이너 이미지 빌드 및 배포

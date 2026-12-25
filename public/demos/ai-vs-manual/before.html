@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Before — AI 초안 (온결 스튜디오)</title>
+  <style>
+    /* AI 초안: 고정 px 위주, 중복 스타일, 포커스 제거, 반응형 미흡 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #ffffff;
+      color: #333333;
+      line-height: 1.5;
+    }
+    /* 나쁜 예: 키보드 포커스 무조건 제거 */
+    *:focus {
+      outline: none;
+    }
+    /* 나쁜 예: 고정 너비로 인해 모바일에서 가로 스크롤 및 잘림 발생 */
+    .wrapper {
+      width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .top-bar {
+      width: 980px;
+      margin: 0 auto;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eeeeee;
+      padding: 0 24px;
+    }
+    .logo-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111111;
+    }
+    .menu-box {
+      display: flex;
+      gap: 28px;
+    }
+    .menu-item {
+      font-size: 14px;
+      color: #aaaaaa; /* 낮은 명도 대비 */
+      cursor: pointer;
+    }
+    .btn-contact {
+      background: #6366f1;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero-box {
+      padding: 56px 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .hero-left {
+      width: 520px;
+    }
+    .badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #a5b4fc; /* 낮은 명도 대비 */
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #111111;
+      margin-bottom: 16px;
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: #a3a3a3; /* 낮은 명도 대비 */
+      margin-bottom: 24px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+    }
+    .btn-primary {
+      background: #4f46e5;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sub {
+      background: #f4f4f5;
+      color: #9ca3af; /* 낮은 명도 대비 */
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .hero-card {
+      width: 380px;
+      height: 220px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      padding: 24px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cards-section {
+      padding: 36px 0 56px;
+    }
+    .sec-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    /* 나쁜 예: flex-wrap 없음 + 고정 폭 카드 */
+    .card-row {
+      display: flex;
+      gap: 20px;
+    }
+    .card-box {
+      width: 300px;
+      flex-shrink: 0;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      background: #fafafa;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 10px 0 6px;
+    }
+    .card-text {
+      font-size: 13px;
+      color: #a1a1aa;
+    }
+    .bottom-bar {
+      width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid #eeeeee;
+      font-size: 12px;
+      color: #bbbbbb;
+      text-align: center;
+    }
+
+    /* 시맨틱 구조 하이라이트 모드 (외부 리포트에서 토글) */
+    body.xray div[data-xray] {
+      outline: 2px dashed #ef4444 !important;
+      outline-offset: -2px;
+      position: relative;
+    }
+    body.xray div[data-xray]::before {
+      content: attr(data-xray);
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 10px;
+      font-family: ui-monospace, monospace;
+      padding: 1px 5px;
+      border-radius: 3px;
+      z-index: 99;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- 나쁜 예: header/nav/a/button 대신 전부 div 사용 -->
+  <div class="top-bar" data-xray="<div> (no header)">
+    <div class="logo-text">ONGYEOL</div>
+    <div class="menu-box" data-xray="<div> (no nav)">
+      <div class="menu-item" onclick="void(0)">서비스</div>
+      <div class="menu-item" onclick="void(0)">포트폴리오</div>
+      <div class="menu-item" onclick="void(0)">프로세스</div>
+      <div class="menu-item" onclick="void(0)">문의하기</div>
+    </div>
+    <div class="btn-contact" onclick="alert('div 버튼은 키보드 Tab/Enter로 접근 불가!')">상담 신청</div>
+  </div>
+
+  <div class="wrapper" data-xray="<div> (no main)">
+    <div class="hero-box" data-xray="<div> (no section)">
+      <div class="hero-left">
+        <div class="badge">Digital Craft Agency</div>
+        <!-- 나쁜 예: h1 대신 div 사용 -->
+        <div class="hero-title">브랜드의 첫인상을<br />웹으로 완성합니다</div>
+        <div class="hero-desc">
+          기획부터 퍼블리싱, 운영 유지보수까지 일관된 품질로 웹사이트를 제작합니다.
+          빠른 일정 속에서도 깔끔한 결과물을 제공합니다.
+        </div>
+        <div class="hero-btns">
+          <div class="btn-primary" onclick="void(0)">프로젝트 시작하기</div>
+          <div class="btn-sub" onclick="void(0)">작업물 보기</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div style="font-size:12px; opacity:0.8;">PERFORMANCE</div>
+        <div>
+          <div style="font-size:32px; font-weight:800;">98%</div>
+          <div style="font-size:13px; opacity:0.85;">클라이언트 재의뢰율</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-section" data-xray="<div> (no section)">
+      <div class="sec-title">핵심 서비스</div>
+      <div class="card-row">
+        <div class="card-box" data-xray="<div> (no article)">
+          <div style="font-size:24px;">📐</div>
+          <div class="card-title">반응형 웹 퍼블리싱</div>
+          <div class="card-text">데스크톱과 모바일 환경에 맞춘 화면을 제작합니다.</div>
+        </div>
+        <div class="card-box" data-xray="<div> (no article)">
+          <div style="font-size:24px;">⚡</div>
+          <div class="card-title">성능 및 속도 개선</div>
+          <div class="card-text">불필요한 리소스를 줄여 빠른 로딩을 제공합니다.</div>
+        </div>
+        <div class="card-box" data-xray="<div> (no article)">
+          <div style="font-size:24px;">🛠️</div>
+          <div class="card-title">운영 유지보수</div>
+          <div class="card-text">기존 사이트의 오류 수정과 기능 개선을 지원합니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar" data-xray="<div> (no footer)">
+    © 2026 ONGYEOL STUDIO. All rights reserved.
+  </div>
+
+  <script>
+    window.addEventListener("message", function (e) {
+      if (e.data && e.data.type === "TOGGLE_XRAY") {
+        document.body.classList.toggle("xray", Boolean(e.data.enabled));
+      }
+    });
+  </script>
+</body>
+</html>

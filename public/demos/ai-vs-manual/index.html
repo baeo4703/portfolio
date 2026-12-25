@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="동일 시안을 AI 초안과 수작업 리팩토링본으로 비교한 웹 퍼블리싱 실험 리포트" />
+  <title>AI 보조 퍼블리싱 vs 수작업 리팩토링 | 권호주 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121217;
+      --surface-2: #18181f;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --brand: #818cf8;
+      --brand-bg: rgba(99, 102, 241, 0.14);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(100% - 2rem, 1280px);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      min-height: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.5rem;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .back-link:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .top-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-bg);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8125rem;
+      color: var(--brand);
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+    .hero p {
+      margin-top: 1rem;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1rem;
+      word-break: keep-all;
+    }
+
+    /* Summary KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+    }
+    .kpi-label {
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+    .kpi-compare {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+      font-weight: 800;
+    }
+    .kpi-before {
+      font-size: 1.1rem;
+      color: var(--red);
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+    .kpi-arrow {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .kpi-after {
+      font-size: 1.4rem;
+      color: var(--green);
+    }
+    .kpi-note {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Section */
+    .section {
+      padding-block: 2.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.925rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.875rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .btn-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      background: var(--surface-2);
+      padding: 0.25rem;
+      border-radius: 0.625rem;
+      border: 1px solid var(--border);
+    }
+    .ctrl-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.425rem 0.75rem;
+      border-radius: 0.45rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .ctrl-btn:hover {
+      color: var(--text);
+    }
+    .ctrl-btn.active {
+      background: var(--brand);
+      color: #ffffff;
+    }
+    .xray-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.625rem;
+      user-select: none;
+    }
+    .xray-toggle input {
+      accent-color: #10b981;
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Preview Stage */
+    .stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .stage.single {
+      grid-template-columns: 1fr;
+    }
+    @media (max-width: 960px) {
+      .stage {
+        grid-template-columns: 1fr;
+      }
+    }
+    .preview-pane {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-pane.hidden {
+      display: none;
+    }
+    .pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .pane-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .pane-tag.before {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+    .pane-tag.after {
+      color: var(--green);
+      background: var(--green-bg);
+    }
+    .pane-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .iframe-wrap {
+      background: #1f1f26;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .preview-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0.5rem;
+      background: #ffffff;
+      transition: width 0.25s ease;
+    }
+    .preview-frame.vp-tablet {
+      width: 768px;
+      max-width: 100%;
+    }
+    .preview-frame.vp-mobile {
+      width: 375px;
+      max-width: 100%;
+    }
+
+    /* Diff Tabs */
+    .diff-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 0.625rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--brand-bg);
+      border-color: var(--brand);
+      color: var(--text);
+    }
+    .diff-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+    .diff-panel.active {
+      display: block;
+    }
+    .diff-desc {
+      color: var(--muted);
+      font-size: 0.925rem;
+      margin-bottom: 1.25rem;
+      word-break: keep-all;
+    }
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 820px) {
+      .code-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .code-box {
+      background: #0d0d12;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    .code-head {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    .code-head.before {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+    .code-head.after {
+      color: var(--green);
+      background: var(--green-bg);
+    }
+    pre {
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: #e4e4e7;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1rem;
+    }
+    .check-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+    }
+    .check-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+    .check-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    footer {
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      padding-block: 1.75rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../../" class="back-link">← 포트폴리오로 돌아가기</a>
+      <span class="top-badge">비교 실험 리포트 · Interactive Demo</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">EXPERIMENT 01 — AI DRAFT VS MANUAL REFACTORING</p>
+      <h1>AI 보조 퍼블리싱 vs 수작업 리팩토링</h1>
+      <p>
+        동일한 웹 에이전시 랜딩 시안을 AI가 생성한 초안(Before)과 웹 표준·접근성·반응형 기준으로
+        수작업 리팩토링한 결과물(After)로 나란히 비교했습니다. 아래 뷰포트 버튼으로
+        <strong>Mobile (375px)</strong>을 눌러보거나 <strong>시맨틱 구조 하이라이트</strong>를 켜면 차이를 직접 확인할 수 있습니다.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">시맨틱 랜드마크 요소</div>
+          <div class="kpi-compare">
+            <span class="kpi-before">0개</span>
+            <span class="kpi-arrow">→</span>
+            <span class="kpi-after">7종</span>
+          </div>
+          <p class="kpi-note">header · nav · main · section · article · aside · footer</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">모바일(375px) 가로 오버플로우</div>
+          <div class="kpi-compare">
+            <span class="kpi-before">+605px 깨짐</span>
+            <span class="kpi-arrow">→</span>
+            <span class="kpi-after">0px</span>
+          </div>
+          <p class="kpi-note">고정 980px 제거 → Fluid Grid &amp; clamp() 적용</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">키보드 &amp; 명도 대비 (WCAG AA)</div>
+          <div class="kpi-compare">
+            <span class="kpi-before">미충족</span>
+            <span class="kpi-arrow">→</span>
+            <span class="kpi-after">충족</span>
+          </div>
+          <p class="kpi-note">button/a 전환, :focus-visible 복원, 7.5:1 이상 대비</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">유지보수 구조</div>
+          <div class="kpi-compare">
+            <span class="kpi-before">인라인·중복</span>
+            <span class="kpi-arrow">→</span>
+            <span class="kpi-after">CSS 토큰화</span>
+          </div>
+          <p class="kpi-note">:root 디자인 변수 및 aspect-ratio로 CLS 예방</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 라이브 비교 뷰어 -->
+    <section class="section" aria-labelledby="viewer-heading">
+      <h2 id="viewer-heading" class="section-title">라이브 렌더링 비교</h2>
+      <p class="section-sub">
+        뷰포트를 <strong>Mobile (375px)</strong>으로 바꾸면 Before(AI 초안)의 고정 폭으로 인한 가로 깨짐과
+        After(리팩토링본)의 유연한 반응형 전환을 바로 비교할 수 있습니다.
+      </p>
+
+      <div class="controls" role="region" aria-label="비교 뷰어 컨트롤">
+        <div class="btn-group" role="group" aria-label="보기 모드">
+          <button type="button" class="ctrl-btn active" data-mode="split">나란히 비교</button>
+          <button type="button" class="ctrl-btn" data-mode="before">Before만 보기</button>
+          <button type="button" class="ctrl-btn" data-mode="after">After만 보기</button>
+        </div>
+
+        <div class="btn-group" role="group" aria-label="뷰포트 크기">
+          <button type="button" class="ctrl-btn active" data-vp="desktop">Desktop</button>
+          <button type="button" class="ctrl-btn" data-vp="tablet">Tablet (768px)</button>
+          <button type="button" class="ctrl-btn" data-vp="mobile">Mobile (375px)</button>
+        </div>
+
+        <label class="xray-toggle">
+          <input type="checkbox" id="xray-check" />
+          시맨틱 구조 하이라이트 (X-Ray)
+        </label>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="preview-pane" id="pane-before">
+          <div class="pane-head">
+            <span class="pane-tag before">Before · AI 초안</span>
+            <span class="pane-meta">div 남발 · 고정 980px · focus 제거</span>
+          </div>
+          <div class="iframe-wrap">
+            <iframe
+              id="frame-before"
+              class="preview-frame"
+              src="./before.html"
+              title="Before AI 초안 미리보기"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="preview-pane" id="pane-after">
+          <div class="pane-head">
+            <span class="pane-tag after">After · 수작업 리팩토링</span>
+            <span class="pane-meta">시맨틱 HTML5 · Fluid Grid · WCAG AA</span>
+          </div>
+          <div class="iframe-wrap">
+            <iframe
+              id="frame-after"
+              class="preview-frame"
+              src="./after.html"
+              title="After 수작업 리팩토링 미리보기"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 코드 Diff 섹션 -->
+    <section class="section" aria-labelledby="diff-heading">
+      <h2 id="diff-heading" class="section-title">핵심 리팩토링 포인트 (Code Diff)</h2>
+      <p class="section-sub">AI 초안에서 실제로 자주 발생하는 4가지 문제를 어떻게 리팩토링했는지 항목별로 정리했습니다.</p>
+
+      <div class="diff-tabs" role="tablist" aria-label="리팩토링 항목">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="semantic">1. 시맨틱 마크업</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="responsive">2. 반응형 &amp; 레이아웃</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="a11y">3. 웹 접근성</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="maintain">4. 유지보수 &amp; 성능</button>
+      </div>
+
+      <div class="diff-panel active" id="tab-semantic" role="tabpanel">
+        <p class="diff-desc">
+          AI 초안은 시각적 모양만 빠르게 맞추기 위해 <code>&lt;div&gt;</code>와 <code>onclick</code>을 남발하는 경향이 있습니다.
+          리팩토링본에서는 문서 랜드마크(<code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code>)와
+          올바른 제목 계층(<code>h1 → h2 → h3</code>)을 복원했습니다.
+        </p>
+        <div class="code-grid">
+          <div class="code-box">
+            <div class="code-head before">Before — div 중심 마크업</div>
+            <pre><code>&lt;div class="top-bar"&gt;
+  &lt;div class="logo-text"&gt;ONGYEOL&lt;/div&gt;
+  &lt;div class="menu-box"&gt;
+    &lt;div class="menu-item" onclick="..."&gt;서비스&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="btn-contact" onclick="..."&gt;상담 신청&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="hero-title"&gt;브랜드의 첫인상을...&lt;/div&gt;</code></pre>
+          </div>
+          <div class="code-box">
+            <div class="code-head after">After — 시맨틱 HTML5 랜드마크</div>
+            <pre><code>&lt;header class="site-header"&gt;
+  &lt;a href="#" class="logo"&gt;ONGYEOL&lt;/a&gt;
+  &lt;nav aria-label="주요 메뉴"&gt;
+    &lt;ul class="nav-list"&gt;
+      &lt;li&gt;&lt;a href="#services"&gt;서비스&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;button type="button" class="btn btn-primary"&gt;상담 신청&lt;/button&gt;
+&lt;/header&gt;
+&lt;main id="main-content"&gt;
+  &lt;h1&gt;브랜드의 첫인상을...&lt;/h1&gt;
+&lt;/main&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="diff-panel" id="tab-responsive" role="tabpanel">
+        <p class="diff-desc">
+          고정 픽셀(<code>width: 980px</code>, <code>width: 300px; flex-shrink: 0</code>)은 데스크톱에서만 그럴듯해 보이지만
+          모바일·태블릿에서 즉시 가로 스크롤과 잘림을 유발합니다. <code>min()</code>, <code>clamp()</code>, CSS Grid
+          <code>auto-fit</code>으로 미디어 쿼리 의존도를 줄이면서 모든 해상도에 자연스럽게 대응했습니다.
+        </p>
+        <div class="code-grid">
+          <div class="code-box">
+            <div class="code-head before">Before — 고정 폭 &amp; 줄바꿈 누락</div>
+            <pre><code>.wrapper {
+  width: 980px;
+  margin: 0 auto;
+}
+.card-row {
+  display: flex;
+  gap: 20px;
+}
+.card-box {
+  width: 300px;
+  flex-shrink: 0;
+}</code></pre>
+          </div>
+          <div class="code-box">
+            <div class="code-head after">After — 유동형 컨테이너 &amp; Fluid Grid</div>
+            <pre><code>.container {
+  width: min(100% - 2rem, 980px);
+  margin-inline: auto;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 240px), 1fr)
+  );
+  gap: 1.25rem;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="diff-panel" id="tab-a11y" role="tabpanel">
+        <p class="diff-desc">
+          <code>*:focus { outline: none }</code>과 연한 회색 텍스트(<code>#a3a3a3</code> on <code>#ffffff</code>, 대비 약 2.5:1)는
+          키보드 사용자와 저시력 사용자의 이용을 가로막습니다. <code>:focus-visible</code>, 스킵 링크, 7.5:1 이상의 명도 대비를 적용했습니다.
+        </p>
+        <div class="code-grid">
+          <div class="code-box">
+            <div class="code-head before">Before — 포커스 제거 &amp; 저대비</div>
+            <pre><code>*:focus {
+  outline: none; /* 키보드 포커스 실종 */
+}
+.hero-desc {
+  color: #a3a3a3; /* 대비 2.5:1 (AA 미달) */
+}
+.badge {
+  background: #eef2ff;
+  color: #a5b4fc; /* 가독성 저하 */
+}</code></pre>
+          </div>
+          <div class="code-box">
+            <div class="code-head after">After — :focus-visible &amp; WCAG AA</div>
+            <pre><code>:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+.hero-desc {
+  color: var(--text-secondary); /* #475569, 7.5:1 */
+}
+.badge {
+  background: var(--brand-soft);
+  color: var(--brand-soft-text); /* #3730a3, 9.2:1 */
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="diff-panel" id="tab-maintain" role="tabpanel">
+        <p class="diff-desc">
+          인라인 스타일과 흩어진 색상 값은 운영 유지보수 단계에서 수정 비용을 키웁니다.
+          CSS Custom Properties로 색상·반경을 토큰화하고, 카드 영역에 <code>aspect-ratio</code>와
+          <code>word-break: keep-all</code>을 적용해 한글 줄바꿈과 레이아웃 시프트(CLS)를 안정화했습니다.
+        </p>
+        <div class="code-grid">
+          <div class="code-box">
+            <div class="code-head before">Before — 인라인 스타일 &amp; 하드코딩</div>
+            <pre><code>&lt;div class="hero-card"&gt;
+  &lt;div style="font-size:12px; opacity:0.8;"&gt;
+    PERFORMANCE
+  &lt;/div&gt;
+  &lt;div style="font-size:32px; font-weight:800;"&gt;
+    98%
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <div class="code-box">
+            <div class="code-head after">After — 디자인 토큰 &amp; 클래스 분리</div>
+            <pre><code>:root {
+  --brand: #4f46e5;
+  --text-secondary: #475569;
+  --radius-lg: 1rem;
+}
+.stat-card {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 실무 인사이트 -->
+    <section class="section" aria-labelledby="takeaway-heading">
+      <h2 id="takeaway-heading" class="section-title">실무 워크플로우 결론</h2>
+      <p class="section-sub">AI 도구를 배제하지 않고, 퍼블리셔의 검수 역량과 결합했을 때 가장 높은 생산성과 품질을 낼 수 있습니다.</p>
+      <div class="checklist">
+        <article class="check-card">
+          <h3>1. 초안 속도는 AI로 확보</h3>
+          <p>반복적인 레이아웃 골격과 더미 콘텐츠 구성은 AI 보조로 빠르게 프로토타이핑해 초기 시안 검증 시간을 줄입니다.</p>
+        </article>
+        <article class="check-card">
+          <h3>2. 구조·접근성은 반드시 수작업 검수</h3>
+          <p>시맨틱 태그, 키보드 포커스, 명도 대비, 한글 <code>word-break: keep-all</code> 같은 디테일은 실제 브라우저와 DevTools로 직접 검증합니다.</p>
+        </article>
+        <article class="check-card">
+          <h3>3. 운영을 고려한 CSS 토큰화</h3>
+          <p>에이전시 유지보수 특성상 추후 색상·여백 변경이 잦으므로, 최종 납품 전 CSS 변수와 재사용 가능한 컴포넌트로 정리합니다.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 권호주 · Web Publisher Portfolio — AI 보조 퍼블리싱 vs 수작업 리팩토링 리포트
+    </div>
+  </footer>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const paneBefore = document.getElementById("pane-before");
+    const paneAfter = document.getElementById("pane-after");
+    const frameBefore = document.getElementById("frame-before");
+    const frameAfter = document.getElementById("frame-after");
+    const xrayCheck = document.getElementById("xray-check");
+
+    // 보기 모드 전환 (split / before / after)
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-mode]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mode = btn.dataset.mode;
+        stage.classList.toggle("single", mode !== "split");
+        paneBefore.classList.toggle("hidden", mode === "after");
+        paneAfter.classList.toggle("hidden", mode === "before");
+      });
+    });
+
+    // 뷰포트 크기 전환 (desktop / tablet / mobile)
+    document.querySelectorAll("[data-vp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-vp]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const vp = btn.dataset.vp;
+        [frameBefore, frameAfter].forEach((frame) => {
+          frame.classList.remove("vp-tablet", "vp-mobile");
+          if (vp === "tablet") frame.classList.add("vp-tablet");
+          if (vp === "mobile") frame.classList.add("vp-mobile");
+        });
+      });
+    });
+
+    // 시맨틱 구조 하이라이트 (X-Ray)
+    function syncXray() {
+      const msg = { type: "TOGGLE_XRAY", enabled: xrayCheck.checked };
+      [frameBefore, frameAfter].forEach((frame) => {
+        if (frame.contentWindow) frame.contentWindow.postMessage(msg, "*");
+      });
+    }
+    xrayCheck.addEventListener("change", syncXray);
+    frameBefore.addEventListener("load", syncXray);
+    frameAfter.addEventListener("load", syncXray);
+
+    // 코드 Diff 탭 전환
+    document.querySelectorAll("[data-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("[data-tab]").forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".diff-panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

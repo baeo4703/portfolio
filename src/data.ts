@@ -82,11 +82,12 @@ export const projects: Project[] = [
     title: "AI 보조 퍼블리싱 vs 수작업 리팩토링",
     subtitle: "비교 실험 리포트",
     description:
-      "동일 시안을 AI 초안과 리팩토링본으로 비교하며 시맨틱 태그 · 접근성 · 반응형 깨짐 수정 과정을 정리한 실험 리포트입니다.",
-    tags: ["HTML5", "CSS3", "Playwright", "Chrome DevTools"],
-    status: "계획 중",
+      "동일 시안을 AI 초안과 리팩토링본으로 비교하며 시맨틱 태그 · 접근성 · 반응형 깨짐 수정 과정을 직접 확인할 수 있는 인터랙티브 실험 리포트입니다.",
+    tags: ["HTML5", "CSS3", "웹 접근성", "반응형", "Chrome DevTools"],
+    status: "라이브 데모",
     gradient: "from-violet-500 to-fuchsia-500",
     emoji: "🤖",
+    demo: "./demos/ai-vs-manual/index.html",
     link: "",
   },
 ];
