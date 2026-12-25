@@ -8,7 +8,7 @@
 
 - **프로젝트**: 권호주(Web Publisher / 웹 퍼블리셔) 개인 포트폴리오 웹사이트
 - **로컬 작업 경로**: `D:\dev\portfolio`
-  - 주의: `C:\Users\ghwn5\.gemini\antigravity\scratch\portfolio`에 초기 사본이 남아 있을 수 있으나 **구버전**이므로 수정하지 말 것.
+  - 주의: 다른 경로(초기 scratch 디렉토리 등)에 사본이 남아 있을 수 있으나 **구버전**이므로 반드시 `D:\dev\portfolio`에서만 작업할 것.
 - **GitHub 저장소**: https://github.com/baeo4703/portfolio (`main` 브랜치)
 - **라이브 사이트**: https://baeo4703.github.io/portfolio/ (GitHub Pages 자동 배포 동작 중)
 - **Docker 이미지**: `ghcr.io/baeo4703/portfolio:latest` (GitHub Actions 자동 빌드·푸시 동작 중)
